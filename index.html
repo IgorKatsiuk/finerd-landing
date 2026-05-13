@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>FINERD Quest Landing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1a1a2e 0, #050510 55%, #000 100%);
+      color: #f5f5f5;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      font-size: 12px;
+      color: #8f9bb3;
+      margin-bottom: 8px;
+      opacity: 0.8;
+    }
+
+    .top-bar span {
+      margin-left: 8px;
+    }
+
+    .card {
+      border-radius: 18px;
+      border: 1px solid #2af598;
+      background: radial-gradient(circle at top left, rgba(42,245,152,0.12), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(138,43,226,0.18), transparent 60%),
+                  #050510;
+      box-shadow: 0 0 25px rgba(0,255,170,0.18);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid rgba(0,255,170,0.12);
+      pointer-events: none;
+    }
+
+    .card-header {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2af598;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-header::before {
+      content: "▢";
+      font-size: 10px;
+      color: #2af598;
+    }
+
+    .card-title-main {
+      font-size: 26px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: #c3c8ff;
+      margin-bottom: 4px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(170,255,255,0.6);
+      background: rgba(10,20,40,0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #e0f7ff;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hero-text p {
+      font-size: 14px;
+      color: #d0d4ff;
+      margin-bottom: 4px;
+    }
+
+    .hero-text p strong {
+      color: #2af598;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 220px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(0,255,170,0.18), transparent 60%),
+                  radial-gradient(circle at bottom, rgba(138,43,226,0.35), transparent 60%),
+                  #050510;
+      border: 1px solid rgba(120,255,200,0.4);
+      overflow: hidden;
+    }
+
+    .hero-visual-inner {
+      position: absolute;
+      inset: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,255,170,0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px;
+      font-size: 11px;
+    }
+
+    .hero-visual-top {
+      display: flex;
+      justify-content: space-between;
+      color: #9ea7ff;
+    }
+
+    .hero-visual-center {
+      margin-top: 10px;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 8px;
+    }
+
+    .screen {
+      border-radius: 8px;
+      border: 1px solid rgba(0,255,170,0.35);
+      background: rgba(2,10,25,0.9);
+      padding: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen-title {
+      font-size: 10px;
+      color: #2af598;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .screen-line {
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2af598, #00f0ff, #8a2be2);
+      margin-bottom: 4px;
+      opacity: 0.8;
+    }
+
+    .screen-chart {
+      height: 40px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(0,255,170,0.2), rgba(138,43,226,0.35));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen-chart::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 4px;
+      border: 1px dashed rgba(255,255,255,0.18);
+    }
+
+    .hero-visual-bottom {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #8f9bb3;
+    }
+
+    .chip {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,170,0.5);
+      background: rgba(0,0,0,0.6);
+      color: #e0fff5;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #2af598;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: #e4e6ff;
+      margin-bottom: 10px;
+    }
+
+    .list {
+      list-style: none;
+      font-size: 13px;
+      color: #d0d4ff;
+    }
+
+    .list li {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .list li::before {
+      content: "▹";
+      color: #2af598;
+      margin-top: 1px;
+      font-size: 10px;
+    }
+
+    .pill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #9ea7ff;
+      margin-bottom: 6px;
+    }
+
+    .pill-label span {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(154, 205, 255, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .three-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mini-card {
+      border-radius: 12px;
+      border: 1px solid rgba(0,255,170,0.4);
+      background: rgba(5,10,25,0.95);
+      padding: 10px;
+      font-size: 12px;
+      color: #d0d4ff;
+    }
+
+    .mini-card-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #2af598;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #ffe082;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.2), transparent 60%);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .step-card {
+      border-radius: 12px;
+      border: 1px solid rgba(0,255,170,0.4);
+      background: rgba(5,10,25,0.95);
+      padding: 10px;
+      font-size: 12px;
+      color: #d0d4ff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-number {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #2af598;
+      margin-bottom: 4px;
+    }
+
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #e4e6ff;
+    }
+
+    .growth-card {
+      margin-top: 4px;
+    }
+
+    .growth-bars {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 4px;
+      align-items: flex-end;
+    }
+
+    .growth-bar {
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, #2af598, #00b894);
+      height: 32px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4px;
+      font-size: 9px;
+      color: #021015;
+    }
+
+    .growth-bar:nth-child(2) { height: 40px; }
+    .growth-bar:nth-child(3) { height: 48px; }
+    .growth-bar:nth-child(4) { height: 56px; }
+    .growth-bar:nth-child(5) { height: 64px; }
+    .growth-bar:nth-child(6) { height: 72px; }
+    .growth-bar:nth-child(7) { height: 80px; }
+    .growth-bar:nth-child(8) {
+      height: 90px;
+      background: linear-gradient(180deg, #ffb300, #ff6f00);
+      color: #1b0b00;
+      box-shadow: 0 0 14px rgba(255,193,7,0.7);
+    }
+
+    .growth-bar span {
+      transform: rotate(-90deg);
+      white-space: nowrap;
+    }
+
+    .crown {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+    }
+
+    .runner {
+      position: absolute;
+      left: 4px;
+      bottom: 80px;
+      font-size: 14px;
+    }
+
+    .cta-card {
+      text-align: center;
+      padding-bottom: 22px;
+    }
+
+    .cta-title {
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+      color: #e4e6ff;
+    }
+
+    .cta-sub {
+      font-size: 13px;
+      color: #c3c8ff;
+      margin-bottom: 16px;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1px solid #b388ff;
+      background: radial-gradient(circle at top, #b388ff, #7c4dff);
+      color: #050510;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      box-shadow: 0 0 18px rgba(124,77,255,0.7);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .cta-button:hover {
+      filter: brightness(1.05);
+    }
+
+    .cta-contact {
+      font-size: 11px;
+      color: #9ea7ff;
+      line-height: 1.5;
+    }
+
+    .cta-contact a {
+      color: #2af598;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-visual {
+        min-height: 200px;
+      }
+      .three-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- "Екран" телефону зверху -->
+    <div class="top-bar">
+      <span>20:41</span>
+      <span>LTE ▮▮▮▮</span>
+      <span>🔋 82%</span>
+    </div>
+
+    <!-- HERO / LEVEL 0 -->
+    <section class="card">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="card-header">JOIN THE QUEST!</div>
+          <div class="card-title-main">Content Product Manager</div>
+          <div class="card-subtitle">intern · full remote · від 800$ на старт</div>
+
+          <p><strong>Досліджуй фінанси. Тестуй AI.</strong></p>
+          <p>Створюй контент, який залітає — разом із FINERD by Saldo Apps.</p>
+
+          <div class="badge-row">
+            <div class="badge">Fintech</div>
+            <div class="badge">AI-driven контент</div>
+            <div class="badge">Remote</div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-inner">
+            <div class="hero-visual-top">
+              <span>AI DASHBOARD</span>
+              <span>FINERD · LIVE</span>
+            </div>
+            <div class="hero-visual-center">
+              <div class="screen">
+                <div class="screen-title">Market insights</div>
+                <div class="screen-line"></div>
+                <div class="screen-chart"></div>
+              </div>
+              <div class="screen">
+                <div class="screen-title">Content performance</div>
+                <div class="screen-line"></div>
+                <div class="screen-chart"></div>
+              </div>
+            </div>
+            <div class="hero-visual-bottom">
+              <span class="chip">AI · Finance · Content</span>
+              <span>FINERD by Saldo Apps</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 1 -->
+    <section class="card">
+      <div class="card-header">LEVEL 1: THE MISSION</div>
+      <div class="section-subtitle">
+        Перетворення складних фінансових тем на контент, який люблять люди.
+      </div>
+      <p class="section-subtitle" style="font-size:13px;">
+        Ми шукаємо людей, які готові досліджувати фінансові теми до рівня експерта, знаходити інсайти
+        та створювати AI-driven контент для fintech-продукту.
+      </p>
+    </section>
+
+    <!-- LEVEL 2 -->
+    <section class="card">
+      <div class="card-header">LEVEL 2: ЩО РОБИТИ? (ТВІЙ КВЕСТ)</div>
+      <ul class="list">
+        <li>Досліджувати тему фінансів та інвестувати свій час.</li>
+        <li>Перетворювати складні штуки на цікавий, простий й корисний контент.</li>
+        <li>Просувати наші продукти та інструменти через контент.</li>
+        <li>Експериментувати з форматами та креативами, фокусуючись на органічному зростанні бренду.</li>
+        <li>Аналізувати трафік, залучення, конверсії для покращення наступних ініціатив.</li>
+        <li>Тримати команду в курсі запущених проєктів, результатів та планів.</li>
+      </ul>
+    </section>
+
+    <!-- LEVEL 3 -->
+    <section class="card">
+      <div class="card-header">LEVEL 3: ФІЛОСОФІЯ НАЙМУ</div>
+      <p class="section-subtitle" style="font-size:13px; margin-bottom:8px;">
+        Тут шукають не виконавця, а людину, яка:
+      </p>
+      <ul class="list">
+        <li>Мислить глибше за брифи.</li>
+        <li>Знає, як знайти інсайти.</li>
+        <li>Будує рішення, які реально конвертують.</li>
+      </ul>
+      <p style="font-size:12px; color:#9ea7ff; margin-top:8px;">
+        Якщо «зрозуміти і зробити» для тебе краще, ніж просто «робити, як сказали» — ти наш гравець.
+      </p>
+    </section>
+
+    <!-- LEVEL 4 -->
+    <section class="card">
+      <div class="card-header">LEVEL 4: ЧОМУ CAME FINERD?</div>
+      <div class="three-cols">
+        <div class="mini-card">
+          <div class="mini-card-title">
+            <span class="mini-icon">⚗️</span> FULL-TIME
+          </div>
+          <p>Багато свободи для експериментів та професійного росту.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-title">
+            <span class="mini-icon">⚡</span> NO BUREAUCRACY
+          </div>
+          <p>Мінімум паперів — максимум швидкості та драйву.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-title">
+            <span class="mini-icon">🧠</span> AI FOCUS
+          </div>
+          <p>Живий продукт з фокусом на AI технології та контент.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 5 -->
+    <section class="card">
+      <div class="card-header">LEVEL 5: ЯК РУХАЄМОСЬ ДАЛІ?</div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01 · Тестове завдання</div>
+          <div class="step-title">Перевірка глибини та контенту</div>
+          <p>
+            Тут перевіримо, наскільки вмієш копатися у важливих фінансових темах, перевіряти правдивість
+            інфи з інтернету і перетворювати це все на контент, який цікаво читати.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02 · Співбесіда з рекрутером</div>
+          <div class="step-title">Знайомство та очікування</div>
+          <p>
+            Обговоримо твій досвід, очікування та логіку, з якою ти виконував тестове.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03 · Технічне інтерв’ю</div>
+          <div class="step-title">Стратегія та бачення</div>
+          <p>
+            Зустріч із Head of Product для знайомства і обговорення стратегії та твого бачення.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04 · Оффер!</div>
+          <div class="step-title">Твій старт у FINERD</div>
+          <p>
+            Фінальна пропозиція та твій старт у finerd.
+          </p>
+        </div>
+      </div>
+      <p style="font-size:11px; color:#9ea7ff; margin-top:10px;">
+        Залети сюди, щоб відчути наш вайб: @finerd.ai @real.finerd @realFinerd
+      </p>
+    </section>
+
+    <!-- CAREER GROWTH -->
+    <section class="card growth-card">
+      <div class="section-title">Яке може бути кар’єрне зростання?</div>
+      <p class="section-subtitle" style="font-size:13px;">
+        У finerd твій Level Up залежить виключно від твоїх навичок! Команда зі своєї сторони готова
+        сприяти твоєму розвитку. Є реальний кейс, коли людина від початкового грейду зросла до Senior
+        близько за 1 рік :)
+      </p>
+      <div style="position:relative; margin-top:6px;">
+        <div class="runner">🏃‍♂️</div>
+        <div class="growth-bars">
+          <div class="growth-bar"><span>Intern</span></div>
+          <div class="growth-bar"><span>Junior</span></div>
+          <div class="growth-bar"><span>Junior+</span></div>
+          <div class="growth-bar"><span>Pre Middle</span></div>
+          <div class="growth-bar"><span>Middle</span></div>
+          <div class="growth-bar"><span>Middle+</span></div>
+          <div class="growth-bar"><span>Senior</span></div>
+          <div class="growth-bar">
+            <span>Senior+</span>
+            <div class="crown">👑</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:11px; color:#9ea7ff; margin-top:8px;">
+        Кожен крок — це нові знання та реальний вплив на продукт.
+      </p>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="card cta-card">
+      <div class="cta-title">ГОТОВИЙ ДО КВЕСТУ?</div>
+      <p class="cta-sub">
+        Деталі та відгук на вакансію — за посиланням нижче.
+      </p>
+      <a href="#" class="cta-button">ЗАЛИШИТИ ЗАЯВКУ</a>
+      <div class="cta-contact">
+        Залишились запитання? Пиши в Telegram:
+        <a href="https://t.me/ks_klshv" target="_blank">t.me/ks_klshv</a><br />
+        або на пошту:
+        <a href="mailto:o.kulieshova@fractalcareers.com.ua">o.kulieshova@fractalcareers.com.ua</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
